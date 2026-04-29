@@ -1,0 +1,1 @@
+{"total_flights": 50000, "band_counts": {"High": 4785, "Medium": 14652, "Low": 30563}, "high_share": 0.0957, "medium_share": 0.29304, "avg_disruption_risk": 0.213660045881208, "cancel_watchlist": 1816, "carriers_covered": 10, "airports_covered": 350, "scope": "ALL"}

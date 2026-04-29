@@ -1,0 +1,66 @@
+{
+  "target": "is_disrupted (CANCELLED=1 OR ARR_DEL15=1)",
+  "n_train": 479210,
+  "n_test": 119803,
+  "class_balance_train": {
+    "is_disrupted_rate": 0.21426097118173662,
+    "is_cancelled_rate": 0.031038584336720854
+  },
+  "class_balance_test": {
+    "is_disrupted_rate": 0.21426007695967547,
+    "is_cancelled_rate": 0.03226964266337237
+  },
+  "disruption_model": {
+    "roc_auc": 0.7601141890955205,
+    "average_precision": 0.5344110526186068,
+    "precision_at_0.5": 0.715547703180212,
+    "recall_at_0.5": 0.23666679652499123,
+    "f1_at_0.5": 0.35568956936678475,
+    "confusion_matrix_at_0.5": [
+      [
+        91719,
+        2415
+      ],
+      [
+        19594,
+        6075
+      ]
+    ]
+  },
+  "cancellation_model": {
+    "roc_auc": 0.9580750973441295,
+    "average_precision": 0.6524433308132913
+  },
+  "feature_columns": [
+    "dep_hour",
+    "arr_hour",
+    "distance",
+    "distance_group",
+    "sched_elapsed",
+    "day_of_week",
+    "day_of_month",
+    "month",
+    "is_weekend",
+    "carrier_disrupt_rate",
+    "origin_disrupt_rate",
+    "dest_disrupt_rate",
+    "route_disrupt_rate",
+    "dep_block_disrupt_rate",
+    "carrier_cancel_rate",
+    "origin_cancel_rate",
+    "origin_volume_log",
+    "dest_volume_log",
+    "carrier_volume_log"
+  ],
+  "dataset_summary": {
+    "n_rows": 599013,
+    "n_carriers": 10,
+    "n_origins": 352,
+    "n_destinations": 352,
+    "date_min": "2025-01-01",
+    "date_max": "2025-01-31",
+    "cancel_rate": 0.03128479682410899,
+    "arr_del15_rate": 0.18297599551261826
+  },
+  "training_time_seconds": 9.78
+}

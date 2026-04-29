@@ -1,0 +1,42 @@
+# --- Frontend (Next.js) ---
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.vercel/
+frontend/.turbo/
+frontend/*.tsbuildinfo
+frontend/.DS_Store
+
+# --- Backend (Python) ---
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.pyc
+backend/.venv/
+backend/venv/
+backend/.pytest_cache/
+backend/.mypy_cache/
+backend/.ruff_cache/
+backend/dist/
+backend/build/
+backend/*.egg-info/
+
+# --- Data: keep small artifacts, ignore the raw 240MB CSV ---
+data/T_ONTIME_MARKETING.csv
+data/*.zip
+
+# --- macOS / editors ---
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# --- Env files ---
+.env
+.env.local
+.env.*.local
+
+# --- Misc ---
+*.log
+npm-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
