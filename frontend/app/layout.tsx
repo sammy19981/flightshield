@@ -12,8 +12,7 @@ export const metadata: Metadata = {
     "Multi-tenant AI platform that predicts flight disruption risk before departure. Plug in as a standalone control-tower product for any carrier's Operations Control Center.",
 };
 
-/** Fallback skeleton for the top-nav while the client bundle hydrates.
- * Matches the real nav height + dark surface to avoid layout flash. */
+/** Fallback skeleton for the top-nav while the client bundle hydrates. */
 function NavSkeleton() {
   return (
     <header className="sticky top-0 z-40 border-b border-white/5 bg-slate-950/80 backdrop-blur">
@@ -32,11 +31,20 @@ export default async function RootLayout({
     <html lang="en" suppressHydrationWarning className="dark">
       <body className="min-h-screen font-sans antialiased">
         <Providers>
+          {/* Skip-to-content link for keyboard users; hidden until focused. */}
+          <a
+            href="#main"
+            className="sr-only z-50 focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:rounded-lg focus:bg-aero-500 focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:shadow-aero-500/30 focus:outline-none"
+          >
+            Skip to main content
+          </a>
           <div className="flex min-h-screen flex-col">
             <Suspense fallback={<NavSkeleton />}>
               <TopNav carriers={carriers} />
             </Suspense>
-            <main className="flex-1">{children}</main>
+            <main id="main" className="flex-1">
+              {children}
+            </main>
             <Footer />
           </div>
         </Providers>

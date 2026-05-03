@@ -12,7 +12,7 @@ import {
   Users,
 } from "lucide-react";
 
-import { getOverview } from "@/lib/api";
+import { getFlights, getOverview } from "@/lib/api";
 import { formatNum, formatPct } from "@/lib/utils";
 import { KpiCard } from "@/components/ui/kpi";
 import { SectionHeader, PageContainer } from "@/components/ui/section";
@@ -20,6 +20,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardSubtitle } from "@/compon
 import { Hero } from "@/components/domain/hero";
 import { Badge } from "@/components/ui/badge";
 import { TenantBanner } from "@/components/layout/tenant-banner";
+import { Reveal } from "@/components/ui/reveal";
 
 export default async function HomePage({
   searchParams,
@@ -27,7 +28,14 @@ export default async function HomePage({
   searchParams: { carrier?: string };
 }) {
   const carrier = searchParams?.carrier;
-  const overview = await getOverview(carrier);
+  const [overview, flightsPayload] = await Promise.all([
+    getOverview(carrier),
+    getFlights(carrier),
+  ]);
+  // Top 5 highest-risk flights for the hero — real data, not placeholders.
+  const watchlist = [...flightsPayload.items]
+    .sort((a, b) => b.disruption_risk - a.disruption_risk)
+    .slice(0, 5);
   return (
     <>
       <Hero
@@ -36,6 +44,7 @@ export default async function HomePage({
         highShare={overview.high_share}
         avgRisk={overview.avg_disruption_risk}
         carrier={carrier}
+        watchlist={watchlist}
       />
 
       <PageContainer>
@@ -53,7 +62,7 @@ export default async function HomePage({
               : "Pre-scored holdout of January 2025 operations across the AeroVista multi-carrier view, surfaced by FlightShield v1.0."
           }
         />
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <KpiCard
             label="Flights covered"
             value={formatNum(overview.total_flights)}
@@ -85,7 +94,7 @@ export default async function HomePage({
             hint="Cross-checked by cancellation sub-model"
             accent="brand"
           />
-        </div>
+        </Reveal>
 
         <div className="mt-16">
           <SectionHeader
@@ -114,24 +123,28 @@ export default async function HomePage({
                   "Rule-based filters can flag known hot-spots, but the interaction between carrier, airport, route, time-of-day, and season only emerges with a model. FlightShield blends learned patterns with transparent historical rates.",
               },
             ].map((b, i) => (
-              <Card key={i} className="h-full">
-                <CardHeader>
-                  <div className="flex size-10 items-center justify-center rounded-lg border border-white/5 bg-white/5">
-                    {b.icon}
-                  </div>
-                  <CardTitle className="mt-3 normal-case tracking-normal text-base font-semibold text-slate-100">
-                    {b.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <p className="text-sm leading-relaxed text-slate-400">{b.body}</p>
-                </CardContent>
-              </Card>
+              <Reveal key={i} delay={i * 0.06} className="h-full">
+                <Card className="h-full">
+                  <CardHeader>
+                    <div className="flex size-10 items-center justify-center rounded-lg border border-white/5 bg-white/5">
+                      {b.icon}
+                    </div>
+                    <CardTitle className="mt-3 normal-case tracking-normal text-base font-semibold text-slate-100">
+                      {b.title}
+                    </CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm leading-relaxed text-slate-400">
+                      {b.body}
+                    </p>
+                  </CardContent>
+                </Card>
+              </Reveal>
             ))}
           </div>
         </div>
 
-        <div className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <Reveal className="mt-16 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <Card>
             <CardHeader>
               <CardTitle>Primary business KPI</CardTitle>
@@ -211,7 +224,7 @@ export default async function HomePage({
               </p>
             </CardContent>
           </Card>
-        </div>
+        </Reveal>
 
         <div className="mt-16">
           <SectionHeader
@@ -245,8 +258,9 @@ export default async function HomePage({
                 body:
                   "Controller acknowledges, optionally overrides, and the response is captured for monthly model review.",
               },
-            ].map((b) => (
-              <Card key={b.step}>
+            ].map((b, i) => (
+              <Reveal key={b.step} delay={i * 0.05}>
+                <Card>
                 <CardContent className="pt-6">
                   <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-aero-400">
                     Step {b.step}
@@ -256,7 +270,8 @@ export default async function HomePage({
                   </div>
                   <p className="mt-2 text-sm text-slate-400">{b.body}</p>
                 </CardContent>
-              </Card>
+                </Card>
+              </Reveal>
             ))}
           </ol>
         </div>

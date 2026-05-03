@@ -14,6 +14,7 @@ import { formatNum, formatPct, carrierName } from "@/lib/utils";
 import { KpiCard } from "@/components/ui/kpi";
 import { SectionHeader, PageContainer } from "@/components/ui/section";
 import { TenantBanner } from "@/components/layout/tenant-banner";
+import { Reveal } from "@/components/ui/reveal";
 import {
   Card,
   CardContent,
@@ -61,7 +62,7 @@ export default async function NetworkPage({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <Reveal className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard
           label="Flights scored"
           value={formatNum(overview.total_flights)}
@@ -88,7 +89,7 @@ export default async function NetworkPage({
           icon={<Gauge className="size-4 text-indigo-400" />}
           hint="Mean of model probabilities"
         />
-      </div>
+      </Reveal>
 
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-[1.4fr_1fr]">
         <Card>
@@ -187,32 +188,70 @@ export default async function NetworkPage({
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <Card>
-          <CardHeader>
-            <CardTitle>Carrier risk posture</CardTitle>
-            <CardSubtitle>
-              Average predicted disruption risk by marketing carrier.
-            </CardSubtitle>
-          </CardHeader>
-          <CardContent>
-            <CarrierChart data={net.carriers} />
-            <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-400">
-              {net.carriers.slice(0, 6).map((c) => (
-                <div
-                  key={c.carrier}
-                  className="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.03] px-3 py-1.5"
-                >
-                  <span className="font-semibold text-slate-200">
-                    {c.carrier}
-                  </span>
-                  <span className="text-slate-500">
-                    {carrierName(c.carrier)}
-                  </span>
+        {net.carriers.length > 1 ? (
+          <Card>
+            <CardHeader>
+              <CardTitle>Carrier risk posture</CardTitle>
+              <CardSubtitle>
+                Average predicted disruption risk by marketing carrier.
+              </CardSubtitle>
+            </CardHeader>
+            <CardContent>
+              <CarrierChart data={net.carriers} />
+              <div className="mt-4 grid grid-cols-2 gap-2 text-xs text-slate-400">
+                {net.carriers.slice(0, 6).map((c) => (
+                  <div
+                    key={c.carrier}
+                    className="flex items-center justify-between rounded-lg border border-white/5 bg-white/[0.03] px-3 py-1.5"
+                  >
+                    <span className="font-semibold text-slate-200">
+                      {c.carrier}
+                    </span>
+                    <span className="text-slate-500">
+                      {carrierName(c.carrier)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        ) : (
+          <Card>
+            <CardHeader>
+              <CardTitle>{carrier ?? net.carriers[0]?.carrier} posture</CardTitle>
+              <CardSubtitle>
+                {carrier
+                  ? `Single-tenant view — switch to "All carriers" in the nav for the cross-carrier comparison.`
+                  : "Carrier breakdown not available for the current scope."}
+              </CardSubtitle>
+            </CardHeader>
+            <CardContent>
+              {net.carriers.length === 1 && (
+                <div className="grid grid-cols-3 gap-3 text-sm">
+                  <SingleStat
+                    label="Flights"
+                    value={formatNum(net.carriers[0].flights)}
+                  />
+                  <SingleStat
+                    label="Avg risk"
+                    value={formatPct(net.carriers[0].avg_risk, 1)}
+                  />
+                  <SingleStat
+                    label="High share"
+                    value={formatPct(net.carriers[0].high_share, 1)}
+                  />
                 </div>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+              )}
+              <div className="mt-5 rounded-xl border border-white/5 bg-white/[0.03] p-4 text-xs text-slate-400">
+                <span className="font-semibold text-slate-200">
+                  {carrierName(carrier ?? net.carriers[0]?.carrier ?? "")}
+                </span>{" "}
+                — when scoped to a single tenant, the Risk distribution and
+                Hourly profile cards above are the most informative views.
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         <Card>
           <CardHeader>
@@ -245,5 +284,18 @@ export default async function NetworkPage({
         </Link>
       </div>
     </PageContainer>
+  );
+}
+
+function SingleStat({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-xl border border-white/5 bg-white/[0.03] p-4">
+      <div className="text-[10px] font-medium uppercase tracking-[0.16em] text-slate-500">
+        {label}
+      </div>
+      <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-white">
+        {value}
+      </div>
+    </div>
   );
 }
