@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * LiveTicker — scrolling event bar at the top of the Terminal.
+ * LiveTicker, scrolling event bar at the top of the Terminal.
  *
  * Pulls /api/live/ticker every 60s and pushes the events through a CSS
  * marquee. Falls back to a polite "connecting" line if the fetch fails.
@@ -61,7 +61,7 @@ export function LiveTicker() {
         Live feed
       </div>
       {error && events.length === 0 && (
-        <div className="px-4 text-slate-500">{error} — reconnecting…</div>
+        <div className="px-4 text-slate-500">{error}, reconnecting…</div>
       )}
       {stream.length > 0 && (
         <div

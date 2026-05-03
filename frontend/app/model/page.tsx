@@ -51,12 +51,12 @@ export default async function ModelPage({
           <Shield className="size-3" /> Model card · FlightShield v1.0
         </span>
         <h1 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
-          How FlightShield is trained — and how we know it works
+          How FlightShield is trained, and how we know it works
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
           A compact, transparent card showing the target, the training split,
           the headline metrics, and the business cost framing behind the
-          threshold we ship. The same model serves every tenant — single-carrier
+          threshold we ship. The same model serves every tenant, single-carrier
           tuning is on the roadmap.
         </p>
       </div>
@@ -73,7 +73,7 @@ export default async function ModelPage({
           label="Average precision"
           value={m.average_precision.toFixed(3)}
           icon={<Target className="size-4 text-emerald-400" />}
-          hint="Area under precision–recall curve"
+          hint="Area under precision-recall curve"
           accent="success"
         />
         <KpiCard
@@ -111,11 +111,11 @@ export default async function ModelPage({
                   Why a composite target
                 </div>
                 <p className="mt-1 text-sm text-slate-300">
-                  Cancellations alone occur in ~3% of flights — too rare to
+                  Cancellations alone occur in ~3% of flights, too rare to
                   train a robust first-version classifier. Combining
                   cancellations with arrival delays ≥ 15 min gives a{" "}
                   {formatPct(metrics.class_balance_train.is_disrupted_rate, 1)}{" "}
-                  positive rate while staying operationally meaningful — both
+                  positive rate while staying operationally meaningful, both
                   outcomes trigger the same OCC playbooks.
                 </p>
               </div>
@@ -169,7 +169,7 @@ export default async function ModelPage({
             <ConfusionMatrix matrix={cm} />
             <p className="mt-4 text-xs leading-relaxed text-slate-400">
               High precision at 0.5 means when the model says "disrupted," it is
-              usually right. Recall is the lever we tune up in deployment —
+              usually right. Recall is the lever we tune up in deployment,
               see <em>cost framing</em> below.
             </p>
           </CardContent>
@@ -180,7 +180,7 @@ export default async function ModelPage({
         <CardHeader>
           <CardTitle>What the model leans on</CardTitle>
           <CardSubtitle>
-            Permutation importance on a 10k-row holdout sample — the AUC drop
+            Permutation importance on a 10k-row holdout sample, the AUC drop
             when each feature is shuffled. Shows how much of the signal comes
             from learned patterns vs. pure scheduling context.
           </CardSubtitle>
@@ -209,8 +209,8 @@ export default async function ModelPage({
                   Downstream misconnects, overnight accommodations, DOT
                   complaints, compensated rebooks, NPS damage, and in
                   hub-and-spoke networks a cascade into tomorrow's schedule.
-                  Dominant cost — often{" "}
-                  <strong className="text-white">5–10× a false positive</strong>{" "}
+                  Dominant cost, often{" "}
+                  <strong className="text-white">5-10× a false positive</strong>{" "}
                   for a wide-body or a hub-connecting bank.
                 </p>
               </div>
@@ -230,7 +230,7 @@ export default async function ModelPage({
 
         <Card>
           <CardHeader>
-            <CardTitle>Which metric we prioritise — and why</CardTitle>
+            <CardTitle>Which metric we prioritise, and why</CardTitle>
             <CardSubtitle>
               The metric we ship against, plus the guardrails that keep it
               honest.
@@ -250,7 +250,7 @@ export default async function ModelPage({
               <li className="flex items-start gap-2">
                 <span className="mt-1 size-1.5 rounded-full bg-aero-400" />
                 <span>
-                  <strong>Precision floor</strong> — we ship a threshold that
+                  <strong>Precision floor</strong>, we ship a threshold that
                   keeps precision above a business-set floor so the queue stays
                   credible.
                 </span>
@@ -258,14 +258,14 @@ export default async function ModelPage({
               <li className="flex items-start gap-2">
                 <span className="mt-1 size-1.5 rounded-full bg-aero-400" />
                 <span>
-                  <strong>ROC-AUC</strong> — ensures the ranking stays good
+                  <strong>ROC-AUC</strong>, ensures the ranking stays good
                   even if we later move the decision threshold.
                 </span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1 size-1.5 rounded-full bg-aero-400" />
                 <span>
-                  <strong>Class-stratified holdout</strong> — no data leakage
+                  <strong>Class-stratified holdout</strong>, no data leakage
                   across the train/test boundary.
                 </span>
               </li>
@@ -278,7 +278,7 @@ export default async function ModelPage({
         <CardHeader>
           <CardTitle>Training methodology</CardTitle>
           <CardSubtitle>
-            The actual pipeline — small enough to reason about, big enough to
+            The actual pipeline, small enough to reason about, big enough to
             defend.
           </CardSubtitle>
         </CardHeader>
@@ -288,8 +288,8 @@ export default async function ModelPage({
               {
                 title: "Load",
                 body: `${formatNum(metrics.dataset_summary.n_rows)} BTS rows from ${
-                  metrics.dataset_summary.date_min ?? "—"
-                } → ${metrics.dataset_summary.date_max ?? "—"} using a strict column whitelist.`,
+                  metrics.dataset_summary.date_min ?? "-"
+                } → ${metrics.dataset_summary.date_max ?? "-"} using a strict column whitelist.`,
               },
               {
                 title: "Split",

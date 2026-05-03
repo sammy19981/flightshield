@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Github, Globe2, ShieldAlert } from "lucide-react";
 
 /**
- * Footer — three columns:
+ * Footer, three columns:
  *  1. The hard "decision support, not autopilot" line (compliance signal).
  *  2. Data sources (BTS + OpenSky), keeping provenance visible end-to-end.
  *  3. Quick links (governance, model card, source).
@@ -12,14 +12,14 @@ import { Github, Globe2, ShieldAlert } from "lucide-react";
 
 const dataSources = [
   {
-    label: "BTS T_ONTIME_MARKETING",
-    href: "https://www.transtats.bts.gov/Tables.asp?DB_ID=120",
-    note: "Jan 2025 holdout · ~600k flights",
-  },
-  {
     label: "OpenSky Network",
     href: "https://opensky-network.org/",
-    note: "Live CONUS airborne state · public API",
+    note: "Live flights + airborne state, public API, real-time",
+  },
+  {
+    label: "BTS T_ONTIME_MARKETING",
+    href: "https://www.transtats.bts.gov/Tables.asp?DB_ID=120",
+    note: "Used offline for training; runtime reads only model parameters",
   },
 ];
 
@@ -45,7 +45,7 @@ export function Footer() {
             FlightShield
           </div>
           <p className="mt-2 text-sm leading-relaxed text-slate-500">
-            Decision support, not autopilot — every recommendation is reviewed
+            Decision support, not autopilot, every recommendation is reviewed
             by a qualified OCC controller before any action that affects crew,
             gates, aircraft, or passengers.
           </p>

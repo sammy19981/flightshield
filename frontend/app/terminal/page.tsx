@@ -15,7 +15,7 @@ import { LiveWatchlist } from "@/components/terminal/live-watchlist";
 import { AirborneCounter } from "@/components/terminal/airborne-counter";
 
 /**
- * /terminal — the live, continuously-refreshed FlightShield surface.
+ * /terminal, the live, continuously-refreshed FlightShield surface.
  *
  * Differences from the day-one dashboard:
  *  - Mono-leaning typography, denser spacing, scrolling ticker bar.
@@ -64,7 +64,7 @@ export default async function TerminalPage({
             </span>
           </div>
           <h1 className="text-balance font-mono text-3xl font-semibold tracking-tight text-white md:text-4xl">
-            Continuous ops awareness — pre-push, in-flight, on the ground.
+            Continuous ops awareness, pre-push, in-flight, on the ground.
           </h1>
           <p className="max-w-3xl text-sm text-slate-400">
             FlightShield Terminal blends our pre-departure disruption scores
@@ -142,13 +142,13 @@ export default async function TerminalPage({
           <span className="font-mono uppercase tracking-[0.14em] text-slate-400">
             Data sources:
           </span>{" "}
-          OpenSky Network public API for live airborne state · BTS{" "}
-          <span className="font-mono">T_ONTIME_MARKETING</span> January 2025
-          for the scored watchlist (V1 model). The ticker synthesises events
-          from the same scored sample on a 60-second cadence; a true streaming
-          source replaces it once a paid scheduled-flights feed is wired.
-          Decision support, not autopilot — every recommendation is
-          human-reviewed.
+          OpenSky Network public API. Live airborne state from{" "}
+          <span className="font-mono">/states/all</span>; pre-push watchlist
+          built from <span className="font-mono">/flights/departure</span>{" "}
+          across 12 major US hubs over a rolling 4 hour window. Each flight is
+          scored client-side using the model parameters trained offline on the
+          BTS On-Time Marketing dataset (January 2025). Decision support, not
+          autopilot. Every recommendation is human-reviewed.
         </div>
       </div>
     </div>

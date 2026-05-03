@@ -1,11 +1,11 @@
 "use client";
 
 /**
- * LiveWatchlist — denser, monospace-leaning version of the flight queue.
+ * LiveWatchlist, denser, monospace-leaning version of the flight queue.
  *
  * Auto-refreshes every 30s, animates new top-of-list flights, and shows a
  * "last refreshed" footer. Backed by the same scored-flight payload as the
- * other dashboards — the Terminal aesthetic is a UX layer on top.
+ * other dashboards, the Terminal aesthetic is a UX layer on top.
  */
 
 import * as React from "react";

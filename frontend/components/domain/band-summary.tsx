@@ -26,7 +26,7 @@ export function BandSummary({ counts, total }: Props) {
       value: counts.Low,
       color: "bg-emerald-500",
       tone: "text-emerald-300 border-emerald-500/30 bg-emerald-500/10",
-      caption: "Routine — no action",
+      caption: "Routine, no action",
     },
   ];
 

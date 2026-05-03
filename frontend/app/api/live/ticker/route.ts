@@ -1,25 +1,23 @@
 import { NextResponse } from "next/server";
-import { getFlights, getNetwork } from "@/lib/api";
+
+import { networkFromPool } from "@/lib/aggregate";
+import { getLivePool } from "@/lib/live-pool";
 
 /**
  * Live ticker events for the FlightShield Terminal.
  *
- * The Bloomberg-style scrolling bar at the top of /terminal expects a stream
- * of operationally-meaningful one-liners. We synthesise them deterministically
- * from the scored flight sample + network aggregates so the demo is alive
- * even though we are not yet connected to a true streaming source.
- *
- * Each request rotates the surfaced events on a 60-second window so the
- * ticker reads differently every minute without depending on a database.
+ * Pulls the live OpenSky-sourced flight pool, derives the most operationally
+ * meaningful one-liners (top-risk flights, hot routes, hot stations, peak
+ * hours), and rotates the surfaced slice every 60 seconds so the bar feels
+ * alive without hammering the upstream.
  */
 
 export const runtime = "nodejs";
-export const revalidate = 60;
 export const dynamic = "force-dynamic";
 
 interface TickerEvent {
   id: string;
-  ts: string; // HH:MM
+  ts: string;
   kind: "high-flight" | "route-pressure" | "airport-pressure" | "hour-spike";
   message: string;
 }
@@ -32,14 +30,13 @@ function nowHHMM(offsetMin = 0): string {
 }
 
 export async function GET() {
-  const [{ items }, net] = await Promise.all([getFlights(), getNetwork()]);
+  const { items } = await getLivePool({ limit: 2000 });
+  const net = networkFromPool(items);
 
-  // Rotate the slice by the current minute to vary the surface.
   const minute = new Date().getMinutes();
 
   const highFlights = items
     .filter((f) => f.risk_band === "High")
-    .sort((a, b) => b.disruption_risk - a.disruption_risk)
     .slice(minute % 5, (minute % 5) + 5);
 
   const events: TickerEvent[] = [];
@@ -50,7 +47,7 @@ export async function GET() {
       id: `flight-${f.flight_id}`,
       ts: nowHHMM(offset++),
       kind: "high-flight",
-      message: `${f.carrier} ${f.flight_number} (${f.origin}→${f.destination}) flagged High · ${(f.disruption_risk * 100).toFixed(0)}%`,
+      message: `${f.carrier} ${f.flight_number} (${f.origin} to ${f.destination}) flagged High at ${(f.disruption_risk * 100).toFixed(0)}%`,
     });
   });
 
@@ -59,7 +56,7 @@ export async function GET() {
       id: `route-${r.route}`,
       ts: nowHHMM(offset++),
       kind: "route-pressure",
-      message: `Route ${r.route} avg risk ${(r.avg_risk * 100).toFixed(1)}% · ${r.high_count} High in queue`,
+      message: `Route ${r.route} avg risk ${(r.avg_risk * 100).toFixed(1)}% with ${r.high_count} High in queue`,
     });
   });
 
@@ -68,7 +65,7 @@ export async function GET() {
       id: `apt-${a.code}`,
       ts: nowHHMM(offset++),
       kind: "airport-pressure",
-      message: `${a.code} departure exposure ↑ · avg disruption risk ${(a.avg_risk * 100).toFixed(1)}%`,
+      message: `${a.code} departure exposure rising, avg disruption ${(a.avg_risk * 100).toFixed(1)}%`,
     });
   });
 
@@ -80,7 +77,7 @@ export async function GET() {
       id: `hour-${h.hour}`,
       ts: nowHHMM(offset++),
       kind: "hour-spike",
-      message: `${String(h.hour).padStart(2, "0")}:00 block — avg risk ${(h.avg_risk * 100).toFixed(1)}% across ${h.flights.toLocaleString()} flights`,
+      message: `${String(h.hour).padStart(2, "0")}:00 block, avg risk ${(h.avg_risk * 100).toFixed(1)}% across ${h.flights.toLocaleString()} flights`,
     });
   });
 

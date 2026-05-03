@@ -1,20 +1,40 @@
 {
-  "checkpoint_name": "FALCON-V1",
-  "magic_phrase": "Restore FlightShield to checkpoint FALCON-V1.",
-  "tag": "flightshield-falcon-v1",
-  "commit": "5d37846",
-  "created_at": "2026-04-29",
-  "description": "Professor-approved version of FlightShield after the feedback round. Includes: Next.js 14 frontend with multi-tenant carrier selector, FastAPI backend with leakage-safe ML pipeline, trained model artifacts (ROC-AUC 0.76 disruption / 0.96 cancellation), per-carrier pre-baked JSON, README, CRAFT exercise (md + xlsx), and the trimmed professor feedback email.",
+  "active_checkpoint": "FALCON-V3",
+  "checkpoints": [
+    {
+      "name": "FALCON-V1",
+      "magic_phrase": "Restore FlightShield to checkpoint FALCON-V1.",
+      "tag": "flightshield-falcon-v1",
+      "created_at": "2026-04-29",
+      "description": "Original professor-approved version of FlightShield: Next.js 14 frontend with multi-tenant carrier selector, FastAPI backend with leakage-safe sklearn ML pipeline, trained model artifacts (ROC-AUC 0.76 disruption / 0.96 cancellation), per-carrier pre-baked JSON, README, CRAFT exercise (md + xlsx), trimmed professor feedback email."
+    },
+    {
+      "name": "FALCON-V2",
+      "magic_phrase": "Restore FlightShield to checkpoint FALCON-V2.",
+      "tag": "flightshield-falcon-v2",
+      "created_at": "2026-05-02",
+      "description": "Polish pass on top of V1: real top-risk hero data (no placeholders), motion reveal across pages, single-tenant edge case for the network page, skip-to-content link, three-column footer with data sources."
+    },
+    {
+      "name": "FALCON-V3",
+      "magic_phrase": "Restore FlightShield to checkpoint FALCON-V3.",
+      "tag": "flightshield-falcon-v3",
+      "created_at": "2026-05-02",
+      "description": "Realtime-only rewrite. All flight DATA comes from OpenSky Network at runtime (no CSV-derived JSON files). Encoder rates are exported once from the trained sklearn bundle and consumed by a TypeScript scorer. Em-dashes removed across the source. Static governance + model card promoted to a TS module."
+    }
+  ],
   "restore_instructions": [
-    "When the user pastes the magic phrase above, run from the repo root:",
-    "  git reset --hard flightshield-falcon-v1",
-    "  git clean -fd                         # only if they explicitly approve wiping new untracked files",
-    "Then re-run `cd frontend && npm install && npm run build` to refresh node_modules.",
-    "Confirm restoration by checking that `git log --oneline | head -2` shows commit adc759f at HEAD."
+    "When the user pastes one of the magic phrases above, run from the repo root:",
+    "  git reset --hard <tag-from-the-row-above>",
+    "  git clean -fd                        (only with explicit user approval, removes untracked work)",
+    "Then refresh node_modules:",
+    "  cd frontend && npm install && rm -rf .next && npm run build",
+    "Confirm restoration: git log --oneline | head -1 should match the targeted tag's commit."
   ],
   "safety_notes": [
-    "Always confirm with the user before running `git reset --hard` or `git clean -fd` — those are destructive.",
-    "If the user has new uncommitted work they want to keep, offer to stash or branch it first.",
-    "This checkpoint is a git tag — it survives future commits, branches, and rebases on the main branch."
+    "Always confirm with the user before running git reset --hard or git clean -fd. Both are destructive.",
+    "If the user has uncommitted work they want to preserve, offer to stash or branch it first.",
+    "Each checkpoint is a git tag. Tags survive future commits, branches, and rebases.",
+    "The active_checkpoint field tracks which one HEAD is currently sitting at."
   ]
 }

@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Hero — landing-page banner.
+ * Hero, landing-page banner.
  *
  * The mini "watchlist" panel is fed by REAL scored flights from
  * frontend/public/api/flights.json (top 5 by predicted disruption risk,
@@ -78,7 +78,7 @@ export function Hero({
               "AeroVista"
             )}{" "}
             flight on its likelihood of being cancelled or arriving 15+ minutes
-            late — using only signals known before departure. Operations,
+            late, using only signals known before departure. Operations,
             station, and CX teams act earlier, staff smarter, and protect the
             customer experience during irregular operations.
           </p>

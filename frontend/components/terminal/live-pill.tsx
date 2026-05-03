@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * LivePill — small status indicator with a pulse + last-updated timestamp.
+ * LivePill, small status indicator with a pulse + last-updated timestamp.
  *
  * Used in the Terminal nav and on the Terminal page header.
  */
@@ -16,9 +16,9 @@ interface Props {
 }
 
 function relTime(iso?: string): string {
-  if (!iso) return "—";
+  if (!iso) return "-";
   const t = new Date(iso).getTime();
-  if (Number.isNaN(t)) return "—";
+  if (Number.isNaN(t)) return "-";
   const diff = Math.max(0, Date.now() - t);
   if (diff < 5_000) return "just now";
   if (diff < 60_000) return `${Math.round(diff / 1_000)}s ago`;

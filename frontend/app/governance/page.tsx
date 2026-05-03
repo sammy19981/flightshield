@@ -38,7 +38,7 @@ export default async function GovernancePage({
           How FlightShield stays safe to deploy
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          This page is the governance surface for FlightShield — what the model
+          This page is the governance surface for FlightShield, what the model
           does, what it doesn't do, where it can go wrong, and how AeroVista
           keeps humans in control of every decision.
         </p>
@@ -168,7 +168,7 @@ export default async function GovernancePage({
             </CardTitle>
           </div>
           <CardSubtitle>
-            The operating rhythm we hold ourselves to — independent of who is
+            The operating rhythm we hold ourselves to, independent of who is
             on duty.
           </CardSubtitle>
         </CardHeader>

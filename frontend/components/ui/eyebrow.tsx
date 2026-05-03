@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Eyebrow — small uppercase chip used at the top of every page (and several
+ * Eyebrow, small uppercase chip used at the top of every page (and several
  * sections) for context. DRYs up a pattern that was duplicated in 6+ places.
  */
 

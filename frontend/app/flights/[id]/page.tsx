@@ -25,11 +25,10 @@ import {
 import { RiskGauge } from "@/components/domain/risk-gauge";
 import { PageContainer } from "@/components/ui/section";
 
-export async function generateStaticParams() {
-  const { items } = await getFlights();
-  // Limit to first 800 for build perf — additional flights still render on-demand.
-  return items.slice(0, 800).map((f) => ({ id: f.flight_id }));
-}
+// Flight ids come from the live OpenSky pool and rotate on a 4 hour window,
+// so static prerendering is not appropriate. Each drilldown is rendered
+// server-side on demand and cached briefly.
+export const dynamic = "force-dynamic";
 
 export default async function FlightPage({
   params,
@@ -116,7 +115,7 @@ export default async function FlightPage({
               <CardTitle>Why this flight was flagged</CardTitle>
               <CardSubtitle>
                 Contributing factors where this flight's historical rates sit
-                above the network baseline. Heuristic explanation — not SHAP.
+                above the network baseline. Heuristic explanation, not SHAP.
               </CardSubtitle>
             </CardHeader>
             <CardContent>
@@ -151,7 +150,7 @@ export default async function FlightPage({
               {routeHistoryFactor && (
                 <p className="mt-4 text-xs text-slate-500">
                   Route ({flight.origin}→{flight.destination}) historical
-                  disruption rate is elevated — check whether weather, ATC, or
+                  disruption rate is elevated, check whether weather, ATC, or
                   mainline recovery pressure is likely today.
                 </p>
               )}
@@ -162,7 +161,7 @@ export default async function FlightPage({
             <CardHeader>
               <CardTitle>Recommended action</CardTitle>
               <CardSubtitle>
-                Deterministic template driven by the risk band + top drivers —
+                Deterministic template driven by the risk band + top drivers,
                 always reviewed by a controller before dispatch.
               </CardSubtitle>
             </CardHeader>
@@ -240,7 +239,7 @@ export default async function FlightPage({
                   icon={<CheckCircle2 className="size-3.5 text-slate-400" />}
                   title="Pending acknowledgement"
                   body="Controller review required before dispatch."
-                  time="—"
+                  time=","
                 />
               </div>
               <div className="mt-4 rounded-xl border border-white/5 bg-white/[0.03] p-4 text-xs text-slate-400">

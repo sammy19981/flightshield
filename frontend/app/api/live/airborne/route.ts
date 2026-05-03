@@ -11,7 +11,7 @@ import { NextResponse } from "next/server";
  * limits (≈ 100 req/day) and to keep the demo snappy regardless of traffic.
  *
  * Falls back to a deterministic synthetic snapshot if OpenSky is unreachable
- * or rate-limited — the Terminal is designed to never go dark.
+ * or rate-limited, the Terminal is designed to never go dark.
  */
 
 export const runtime = "nodejs";

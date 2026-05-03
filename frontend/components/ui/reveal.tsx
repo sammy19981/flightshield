@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * Reveal — single source of truth for the "fade-up on scroll" motion that
+ * Reveal, single source of truth for the "fade-up on scroll" motion that
  * runs across every dashboard. Keeps animations consistent + cheap (one
  * IntersectionObserver per element via Framer Motion's whileInView).
  */

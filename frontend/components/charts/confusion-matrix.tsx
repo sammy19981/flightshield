@@ -57,7 +57,7 @@ export function ConfusionMatrix({ matrix }: Props) {
             {c.value.toLocaleString()}
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            {(c.pct * 100).toFixed(1)}% of holdout — {c.subtitle}
+            {(c.pct * 100).toFixed(1)}% of holdout, {c.subtitle}
           </p>
         </div>
       ))}

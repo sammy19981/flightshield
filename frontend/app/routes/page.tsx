@@ -41,7 +41,7 @@ export default async function RoutesPage({
             : "Structural disruption patterns"}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          The same network scored two ways — by route segment and by origin
+          The same network scored two ways, by route segment and by origin
           airport. Use these views to spot where recurring disruption pressure
           lives, beyond a single flight or day.
           {carrier ? ` Scoped to ${carrier} only.` : ""}
@@ -168,7 +168,7 @@ export default async function RoutesPage({
                     <td className="px-4 py-2.5 text-slate-400 tabular-nums">
                       {r.avg_cancellation_risk != null
                         ? formatPct(r.avg_cancellation_risk, 1)
-                        : "—"}
+                        : "-"}
                     </td>
                   </tr>
                 ))}

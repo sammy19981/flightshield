@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * AirborneCounter — calls /api/live/airborne and surfaces the live U.S.
+ * AirborneCounter, calls /api/live/airborne and surfaces the live U.S.
  * airborne aircraft count as a Terminal-style stat block.
  */
 
@@ -32,7 +32,7 @@ export function AirborneCounter({ className }: { className?: string }) {
         const data: Snapshot = await res.json();
         if (!cancelled) setSnap(data);
       } catch {
-        /* ignore — keep previous snap */
+        /* ignore, keep previous snap */
       }
     }
     load();
@@ -62,27 +62,27 @@ export function AirborneCounter({ className }: { className?: string }) {
         <div className="mt-4 flex items-baseline gap-2">
           <Plane className="size-5 text-emerald-400" />
           <div className="font-mono text-4xl font-semibold tabular-nums text-white">
-            {snap ? formatNum(snap.airborne_count) : "—"}
+            {snap ? formatNum(snap.airborne_count) : "-"}
           </div>
           <div className="text-xs text-slate-500">aircraft in flight, now</div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-3 border-t border-white/5 pt-3 text-[11px]">
           <Stat
             label="On ground"
-            value={snap ? formatNum(snap.on_ground_count) : "—"}
+            value={snap ? formatNum(snap.on_ground_count) : "-"}
           />
           <Stat
             label="Avg altitude"
             value={
               snap?.avg_altitude_ft != null
                 ? `${formatNum(snap.avg_altitude_ft)} ft`
-                : "—"
+                : "-"
             }
           />
           <Stat
             label="Avg ground spd"
             value={
-              snap?.avg_speed_kts != null ? `${snap.avg_speed_kts} kts` : "—"
+              snap?.avg_speed_kts != null ? `${snap.avg_speed_kts} kts` : "-"
             }
           />
         </div>

@@ -17,7 +17,7 @@ interface Props {
 
 export function RiskDistribution({ data }: Props) {
   const chartData = data.map((d) => ({
-    label: `${Math.round(d.bin_lo * 100)}–${Math.round(d.bin_hi * 100)}%`,
+    label: `${Math.round(d.bin_lo * 100)}-${Math.round(d.bin_hi * 100)}%`,
     count: d.count,
     mid: (d.bin_lo + d.bin_hi) / 2,
   }));

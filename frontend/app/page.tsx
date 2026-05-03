@@ -32,7 +32,7 @@ export default async function HomePage({
     getOverview(carrier),
     getFlights(carrier),
   ]);
-  // Top 5 highest-risk flights for the hero — real data, not placeholders.
+  // Top 5 highest-risk flights for the hero, real data, not placeholders.
   const watchlist = [...flightsPayload.items]
     .sort((a, b) => b.disruption_risk - a.disruption_risk)
     .slice(0, 5);
@@ -108,7 +108,7 @@ export default async function HomePage({
                 icon: <Target className="size-5 text-aero-400" />,
                 title: "One-sentence business problem",
                 body:
-                  "AeroVista Ops controllers and station managers learn about disruption too late to shape the recovery — we need a pre-push prediction that routes attention proactively.",
+                  "AeroVista Ops controllers and station managers learn about disruption too late to shape the recovery, we need a pre-push prediction that routes attention proactively.",
               },
               {
                 icon: <Users className="size-5 text-indigo-400" />,
@@ -158,21 +158,21 @@ export default async function HomePage({
                 <li className="flex items-start gap-3">
                   <BadgeCheck className="mt-0.5 size-4 text-emerald-400" />
                   <span>
-                    <strong className="text-slate-100">Recall at the High band</strong> —
+                    <strong className="text-slate-100">Recall at the High band</strong>,
                     how many real disruptions we surface before departure.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <BadgeCheck className="mt-0.5 size-4 text-emerald-400" />
                   <span>
-                    <strong className="text-slate-100">Minutes to first mitigation</strong> —
+                    <strong className="text-slate-100">Minutes to first mitigation</strong>,
                     time between alert and controller acknowledgement.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
                   <BadgeCheck className="mt-0.5 size-4 text-emerald-400" />
                   <span>
-                    <strong className="text-slate-100">Proactive passenger comms rate</strong> —
+                    <strong className="text-slate-100">Proactive passenger comms rate</strong>,
                     percentage of flagged flights where passengers are notified before the
                     incident manifests.
                   </span>
@@ -216,7 +216,7 @@ export default async function HomePage({
               </div>
               <p className="mt-4 text-sm text-slate-400">
                 Because a miss is materially more expensive than a false alarm, we
-                tune the High band toward recall — explicit in the{" "}
+                tune the High band toward recall, explicit in the{" "}
                 <Link href="/model" className="text-aero-300 underline underline-offset-4">
                   model card
                 </Link>
@@ -230,7 +230,7 @@ export default async function HomePage({
           <SectionHeader
             eyebrow="How it flows"
             title="A controller's five-minute loop"
-            description="FlightShield is built to drop into the existing OCC rhythm — not to replace it."
+            description="FlightShield is built to drop into the existing OCC rhythm, not to replace it."
           />
           <ol className="grid grid-cols-1 gap-4 md:grid-cols-4">
             {[
@@ -250,7 +250,7 @@ export default async function HomePage({
                 step: "03",
                 title: "Route the action",
                 body:
-                  "Recommendation names the team — gates, crew, customer service — and the next step.",
+                  "Recommendation names the team, gates, crew, customer service, and the next step.",
               },
               {
                 step: "04",

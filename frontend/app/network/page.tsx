@@ -57,7 +57,7 @@ export default async function NetworkPage({
           {carrier
             ? ` Scoped to ${carrier} operations only.`
             : ""}{" "}
-          Numbers below are FlightShield predictions on the holdout — not
+          Numbers below are FlightShield predictions on the holdout, not
           realised outcomes.
         </p>
       </div>
@@ -108,7 +108,7 @@ export default async function NetworkPage({
           <CardHeader>
             <CardTitle>Risk band composition</CardTitle>
             <CardSubtitle>
-              Current thresholds: High ≥ 45%, Medium 20–45%, Low {"<"} 20%.
+              Current thresholds: High ≥ 45%, Medium 20-45%, Low {"<"} 20%.
             </CardSubtitle>
           </CardHeader>
           <CardContent>
@@ -124,7 +124,7 @@ export default async function NetworkPage({
               </div>
               Thresholds are set so the High band is rare enough that a
               controller can review every flagged flight during a shift. We
-              tune for recall — missed disruptions are the expensive outcome.
+              tune for recall, missed disruptions are the expensive outcome.
             </div>
           </CardContent>
         </Card>
@@ -221,7 +221,7 @@ export default async function NetworkPage({
               <CardTitle>{carrier ?? net.carriers[0]?.carrier} posture</CardTitle>
               <CardSubtitle>
                 {carrier
-                  ? `Single-tenant view — switch to "All carriers" in the nav for the cross-carrier comparison.`
+                  ? `Single-tenant view, switch to "All carriers" in the nav for the cross-carrier comparison.`
                   : "Carrier breakdown not available for the current scope."}
               </CardSubtitle>
             </CardHeader>
@@ -246,7 +246,7 @@ export default async function NetworkPage({
                 <span className="font-semibold text-slate-200">
                   {carrierName(carrier ?? net.carriers[0]?.carrier ?? "")}
                 </span>{" "}
-                — when scoped to a single tenant, the Risk distribution and
+               , when scoped to a single tenant, the Risk distribution and
                 Hourly profile cards above are the most informative views.
               </div>
             </CardContent>
@@ -277,7 +277,7 @@ export default async function NetworkPage({
               Next: Flight monitor
             </div>
             <div className="mt-2 text-lg font-semibold text-white">
-              Review the OCC watchlist — individual flights sorted by risk
+              Review the OCC watchlist, individual flights sorted by risk
             </div>
           </div>
           <ArrowUpRight className="size-5 text-slate-400 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />

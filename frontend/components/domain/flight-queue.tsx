@@ -1,7 +1,7 @@
 "use client";
 
 /**
- * FlightQueue — OCC pre-push flight watchlist.
+ * FlightQueue, OCC pre-push flight watchlist.
  *
  * Who uses it:
  *   - OCC coordinators at shift start, scanning the top of the queue.
@@ -15,15 +15,15 @@
  *
  * Non-obvious decisions:
  *   - Default sort = disruption_risk DESC. The queue's purpose IS the
- *     ranking — coordinators should never have to sort on load.
+ *     ranking, coordinators should never have to sort on load.
  *   - The risk slider caps at 90% rather than 100%: the 90%+ bucket is
  *     always a handful of flights and would dominate the slider range,
- *     leaving ops no useful resolution in the 20–60% zone they actually
+ *     leaving ops no useful resolution in the 20-60% zone they actually
  *     tune in.
  *   - `lockedCarrier` exists because FlightShield is multi-tenant. When a
  *     tenant carrier is set at the page level, we hide the carrier select
  *     so an analyst can't accidentally leave their tenant's scope.
- *   - Every cell ships a visible fallback ("—"). A dense ops console
+ *   - Every cell ships a visible fallback (","). A dense ops console
  *     reads better with explicit blanks than silent emptiness.
  *
  * Output of a CRAFT-prompt exercise. Safe to drop into any page that
@@ -79,21 +79,21 @@ interface Props {
   carriers: string[];
   origins: string[];
   destinations: string[];
-  /** Locked tenant carrier — hides the carrier select when set. */
+  /** Locked tenant carrier, hides the carrier select when set. */
   lockedCarrier?: string;
 }
 
 // ---------- Helpers ----------
 
-// Guard numeric inputs — upstream payloads occasionally ship nulls/strings.
+// Guard numeric inputs, upstream payloads occasionally ship nulls/strings.
 function asPct(v: unknown, digits = 0): string {
   const n = typeof v === "number" && Number.isFinite(v) ? v : NaN;
-  return Number.isFinite(n) ? `${(n * 100).toFixed(digits)}%` : "—";
+  return Number.isFinite(n) ? `${(n * 100).toFixed(digits)}%` : "-";
 }
 
 function asMiles(v: unknown): string {
   const n = typeof v === "number" && Number.isFinite(v) ? v : NaN;
-  return Number.isFinite(n) ? `${Math.round(n).toLocaleString()} mi` : "—";
+  return Number.isFinite(n) ? `${Math.round(n).toLocaleString()} mi` : "-";
 }
 
 function cx(...parts: Array<string | false | null | undefined>): string {
@@ -117,13 +117,13 @@ export function FlightQueue({
   destinations,
   lockedCarrier,
 }: Props) {
-  // Defensive copy — never trust the payload shape.
+  // Defensive copy, never trust the payload shape.
   const safeFlights: Flight[] = React.useMemo(
     () => (Array.isArray(flights) ? flights.filter(Boolean) : []),
     [flights],
   );
 
-  // Filter state is local-only — parent pages pre-scope the array.
+  // Filter state is local-only, parent pages pre-scope the array.
   const [search, setSearch] = React.useState("");
   const [carrier, setCarrier] = React.useState(lockedCarrier ?? "");
   const [origin, setOrigin] = React.useState("");
@@ -139,7 +139,7 @@ export function FlightQueue({
     if (lockedCarrier !== undefined) setCarrier(lockedCarrier);
   }, [lockedCarrier]);
 
-  // On-the-fly filter. For 3–10k rows this is cheap; above that we'd push
+  // On-the-fly filter. For 3-10k rows this is cheap; above that we'd push
   // it to the server, but the queue is intentionally pre-scoped upstream.
   const filtered = React.useMemo(() => {
     const q = search.trim().toUpperCase();
@@ -158,7 +158,7 @@ export function FlightQueue({
     });
   }, [safeFlights, search, carrier, origin, destination, band, minRisk]);
 
-  // Every cell is individually resilient — ops never wants a blank row.
+  // Every cell is individually resilient, ops never wants a blank row.
   const columns = React.useMemo(
     () => [
       columnHelper.accessor("flight_number", {
@@ -171,10 +171,10 @@ export function FlightQueue({
               className="group block rounded-md outline-none focus-visible:ring-2 focus-visible:ring-aero-400"
             >
               <div className="font-semibold text-slate-100 group-hover:text-aero-300">
-                {f.carrier ?? "—"} {f.flight_number ?? "—"}
+                {f.carrier ?? "-"} {f.flight_number ?? "-"}
               </div>
               <div className="text-xs text-slate-500">
-                {f.flight_date ?? "—"}
+                {f.flight_date ?? "-"}
               </div>
             </Link>
           );
@@ -187,10 +187,10 @@ export function FlightQueue({
           return (
             <div className="leading-tight">
               <div className="font-medium text-slate-100 tabular-nums">
-                {f.origin ?? "—"} → {f.destination ?? "—"}
+                {f.origin ?? "-"} → {f.destination ?? "-"}
               </div>
               <div className="text-xs text-slate-500">
-                {f.scheduled_departure ?? "—"} · {asMiles(f.distance)}
+                {f.scheduled_departure ?? "-"} · {asMiles(f.distance)}
               </div>
             </div>
           );
@@ -259,7 +259,7 @@ export function FlightQueue({
                 cls,
               )}
             >
-              {b ?? "—"}
+              {b ?? "-"}
             </span>
           );
         },
@@ -298,7 +298,7 @@ export function FlightQueue({
 
   return (
     <div className="space-y-4">
-      {/* Filter row — collapses a column when a tenant carrier is locked. */}
+      {/* Filter row, collapses a column when a tenant carrier is locked. */}
       <div
         className={cx(
           "grid gap-3",
@@ -454,7 +454,7 @@ export function FlightQueue({
                       </div>
                       <p className="text-xs text-slate-500">
                         Try clearing a filter or dropping the minimum risk
-                        threshold — the queue is already scoped by the tenant
+                        threshold, the queue is already scoped by the tenant
                         in the top nav.
                       </p>
                     </div>

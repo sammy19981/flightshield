@@ -39,15 +39,15 @@ export default async function FlightsPage({
         </span>
         <h1 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
           {carrier
-            ? `${carrier}'s queue — ordered by predicted disruption risk`
-            : "Today's queue — ordered by predicted disruption risk"}
+            ? `${carrier}'s queue, ordered by predicted disruption risk`
+            : "Today's queue, ordered by predicted disruption risk"}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
           Every row is a pre-push flight with a model score, risk band, primary
           driver, and an operational recommendation. Click into any flight for
           the full drilldown.
           {carrier
-            ? ` Showing ${carrier} flights only — switch to All carriers from the nav to see the full network queue.`
+            ? ` Showing ${carrier} flights only, switch to All carriers from the nav to see the full network queue.`
             : ""}
         </p>
       </div>
@@ -110,7 +110,7 @@ export default async function FlightsPage({
         <CardHeader>
           <CardTitle>Controller handoff</CardTitle>
           <CardSubtitle>
-            FlightShield is designed to plug into the existing OCC workflow — the
+            FlightShield is designed to plug into the existing OCC workflow, the
             analyst accepts, overrides, or reassigns every recommendation.
           </CardSubtitle>
         </CardHeader>
