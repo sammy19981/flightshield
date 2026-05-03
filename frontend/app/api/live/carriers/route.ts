@@ -6,11 +6,11 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const pool = await getLivePool({ limit: 2000 });
-  const carriers = carriersFromPool(pool.items);
-  const facets = facetsFromPool(pool.items);
+  const { items, source, fetched_at } = await getLivePool();
+  const carriers = carriersFromPool(items);
+  const facets = facetsFromPool(items);
   return NextResponse.json(
-    { carriers, facets },
+    { carriers, facets, source, fetched_at },
     { headers: { "cache-control": "public, max-age=60, s-maxage=120" } },
   );
 }

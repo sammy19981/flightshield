@@ -1,5 +1,5 @@
 {
-  "active_checkpoint": "FALCON-V3.1",
+  "active_checkpoint": "FALCON-V3.2",
   "checkpoints": [
     {
       "name": "FALCON-V1",
@@ -28,6 +28,13 @@
       "tag": "flightshield-falcon-v3-1",
       "created_at": "2026-05-02",
       "description": "Polish on top of V3: locked dark theme (light variant removed), shorter nav labels with no wrap, dropped model-status pill and theme toggle, added a global LiveStatusBar below the nav so every page reads as part of one live system. Page copy updated to reference live OpenSky data instead of holdout predictions."
+    },
+    {
+      "name": "FALCON-V3.2",
+      "magic_phrase": "Restore FlightShield to checkpoint FALCON-V3.2.",
+      "tag": "flightshield-falcon-v3-2",
+      "created_at": "2026-05-02",
+      "description": "Fixes the 'all zeros' deploy problem. Single source-of-truth getLivePool() in lib/live-pool.ts with both OpenSky and synthetic fallback paths, so the dashboards never collapse to zero when OpenSky rate-limits us. All /api/live/* route handlers and lib/api.ts now import this directly (no HTTP-to-self). LiveStatusBar shows source state (LIVE green vs CACHED amber)."
     }
   ],
   "restore_instructions": [

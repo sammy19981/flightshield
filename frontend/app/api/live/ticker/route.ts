@@ -6,10 +6,8 @@ import { getLivePool } from "@/lib/live-pool";
 /**
  * Live ticker events for the FlightShield Terminal.
  *
- * Pulls the live OpenSky-sourced flight pool, derives the most operationally
- * meaningful one-liners (top-risk flights, hot routes, hot stations, peak
- * hours), and rotates the surfaced slice every 60 seconds so the bar feels
- * alive without hammering the upstream.
+ * Sources from the same in-process live pool the rest of the routes use,
+ * so we never hit the upstream more than once per memo window.
  */
 
 export const runtime = "nodejs";
@@ -30,7 +28,7 @@ function nowHHMM(offsetMin = 0): string {
 }
 
 export async function GET() {
-  const { items } = await getLivePool({ limit: 2000 });
+  const { items, source, fetched_at } = await getLivePool();
   const net = networkFromPool(items);
 
   const minute = new Date().getMinutes();
@@ -82,7 +80,7 @@ export async function GET() {
   });
 
   return NextResponse.json(
-    { fetched_at: new Date().toISOString(), events },
+    { fetched_at, source, events },
     { headers: { "cache-control": "public, max-age=60, s-maxage=60" } },
   );
 }

@@ -5,8 +5,13 @@
  *
  * Slim strip directly below the top nav, on every page. Reinforces that
  * the entire product is a continuously refreshed live system, not just
- * the Terminal page. Polls the live overview every 30s, ticks the
- * "updated x ago" label every second.
+ * the Terminal page. Polls the live overview every 30 seconds and ticks
+ * the "updated x ago" label every second.
+ *
+ * The status pill flips between two honest states:
+ *   - LIVE (green)   : OpenSky is responding, the pool is fresh
+ *   - CACHED (amber) : OpenSky is rate-limited or down; the synthetic
+ *                      fallback pool is serving the dashboards
  *
  * Hidden on /terminal because that page already runs its own (denser)
  * Ticker bar.
@@ -14,11 +19,7 @@
 
 import * as React from "react";
 import { usePathname } from "next/navigation";
-import {
-  Activity,
-  Plane,
-  RefreshCw,
-} from "lucide-react";
+import { Activity, Plane, RefreshCw } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface OverviewSnap {
@@ -26,6 +27,8 @@ interface OverviewSnap {
   band_counts: { High: number; Medium: number; Low: number };
   high_share: number;
   cancel_watchlist: number;
+  source?: "opensky" | "fallback";
+  fetched_at?: string;
 }
 
 function relTime(iso: Date): string {
@@ -42,11 +45,8 @@ export function LiveStatusBar() {
   const [refreshedAt, setRefreshedAt] = React.useState<Date | null>(null);
   const [, force] = React.useReducer((x: number) => x + 1, 0);
 
-  // Hide on /terminal (already has the dense ticker bar) and on the
-  // not-found page where the data fetch would 404.
   const hidden = pathname?.startsWith("/terminal") ?? false;
 
-  // Poll live overview.
   React.useEffect(() => {
     if (hidden) return;
     let cancelled = false;
@@ -71,7 +71,6 @@ export function LiveStatusBar() {
     };
   }, [hidden]);
 
-  // Tick once a second so the relative timestamp ticks.
   React.useEffect(() => {
     if (hidden) return;
     const id = setInterval(force, 1_000);
@@ -84,18 +83,35 @@ export function LiveStatusBar() {
     if (typeof window !== "undefined") window.location.reload();
   };
 
+  const isLive = snap?.source === "opensky";
+  const sourceLabel = isLive ? "Live · OpenSky" : "Cached · synthetic pool";
+
   return (
     <div className="border-b border-white/5 bg-slate-950/60 backdrop-blur">
       <div className="mx-auto flex h-8 max-w-[1440px] items-center gap-3 px-6 font-mono text-[11px] text-slate-400">
-        <span className="inline-flex items-center gap-1.5 text-emerald-300">
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5",
+            isLive ? "text-emerald-300" : "text-amber-300",
+          )}
+        >
           <span className="relative flex size-2">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-            <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
+            {isLive && (
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+            )}
+            <span
+              className={cn(
+                "relative inline-flex size-2 rounded-full",
+                isLive ? "bg-emerald-400" : "bg-amber-400",
+              )}
+            />
           </span>
-          <span className="font-semibold uppercase tracking-[0.16em]">Live</span>
+          <span className="font-semibold uppercase tracking-[0.16em]">
+            {isLive ? "Live" : "Cached"}
+          </span>
         </span>
         <span className="text-slate-700">·</span>
-        <span className="hidden sm:inline">OpenSky CONUS</span>
+        <span className="hidden sm:inline">{sourceLabel}</span>
         <span className="hidden text-slate-700 sm:inline">·</span>
         <span className="inline-flex items-center gap-1">
           <Plane className="size-3 text-slate-500" />
