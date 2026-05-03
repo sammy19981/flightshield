@@ -11,6 +11,7 @@ import {
   LifeBuoy,
   Moon,
   PlaneTakeoff,
+  Radio,
   Shield,
   Sun,
 } from "lucide-react";
@@ -21,6 +22,7 @@ import type { CarrierDirectoryEntry } from "@/lib/types";
 
 const nav = [
   { href: "/", label: "Overview", icon: Gauge },
+  { href: "/terminal", label: "Terminal", icon: Radio, live: true },
   { href: "/network", label: "Network risk", icon: Compass },
   { href: "/flights", label: "Flight monitor", icon: PlaneTakeoff },
   { href: "/routes", label: "Routes & airports", icon: Activity },
@@ -64,6 +66,7 @@ export function TopNav({ carriers }: { carriers: CarrierDirectoryEntry[] }) {
           {nav.map((item) => {
             const Icon = item.icon;
             const active = isActive(item.href);
+            const live = "live" in item && item.live;
             return (
               <Link
                 key={item.href}
@@ -80,6 +83,12 @@ export function TopNav({ carriers }: { carriers: CarrierDirectoryEntry[] }) {
                 )}
                 <Icon className="relative z-10 size-3.5" />
                 <span className="relative z-10">{item.label}</span>
+                {live && (
+                  <span className="relative z-10 inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
+                    <span className="size-1 animate-pulse rounded-full bg-emerald-400" />
+                    Live
+                  </span>
+                )}
               </Link>
             );
           })}
