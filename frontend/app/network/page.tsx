@@ -52,13 +52,11 @@ export default async function NetworkPage({
             : "Where disruption pressure is building in the network"}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          One page, three lenses: band exposure, where it clusters (airports,
-          routes, carriers), and when it spikes (time-of-day).
-          {carrier
-            ? ` Scoped to ${carrier} operations only.`
-            : ""}{" "}
-          Numbers below are FlightShield predictions on the holdout, not
-          realised outcomes.
+          Three lenses on the live network: band exposure, where it clusters
+          (airports, routes, carriers), and when it spikes (time-of-day).
+          {carrier ? ` Scoped to ${carrier} operations only.` : ""} Numbers
+          below are FlightShield scores on the live OpenSky pool. The page
+          self-refreshes every 30 seconds.
         </p>
       </div>
 
@@ -80,7 +78,7 @@ export default async function NetworkPage({
           label="High-risk airports"
           value={String(net.top_airports.length)}
           icon={<Waypoints className="size-4 text-aero-400" />}
-          hint="Volume floor 40+ flights applied"
+          hint="Live volume floor applied"
           accent="brand"
         />
         <KpiCard
@@ -135,8 +133,8 @@ export default async function NetworkPage({
           <CardHeader>
             <CardTitle>Highest-risk origin airports</CardTitle>
             <CardSubtitle>
-              Top 10 origins ranked by average disruption probability (min. 40
-              flights).
+              Top origins in the live pool ranked by average disruption
+              probability.
             </CardSubtitle>
           </CardHeader>
           <CardContent>
@@ -165,8 +163,8 @@ export default async function NetworkPage({
           <CardHeader>
             <CardTitle>Highest-risk routes</CardTitle>
             <CardSubtitle>
-              Routes flying ≥ 10 times in the sample, sorted by predicted
-              disruption risk.
+              Routes appearing in the live pool, sorted by predicted disruption
+              risk.
             </CardSubtitle>
           </CardHeader>
           <CardContent>

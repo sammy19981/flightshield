@@ -39,15 +39,15 @@ export default async function FlightsPage({
         </span>
         <h1 className="text-3xl font-semibold tracking-tight text-white md:text-4xl">
           {carrier
-            ? `${carrier}'s queue, ordered by predicted disruption risk`
-            : "Today's queue, ordered by predicted disruption risk"}
+            ? `${carrier} queue, ordered by predicted disruption risk`
+            : "Live queue, ordered by predicted disruption risk"}
         </h1>
         <p className="max-w-3xl text-sm leading-relaxed text-slate-400">
-          Every row is a pre-push flight with a model score, risk band, primary
-          driver, and an operational recommendation. Click into any flight for
-          the full drilldown.
+          Every row is a live airborne flight with a model score, risk band,
+          primary driver, and an operational recommendation. Click into any
+          flight for the full drilldown.
           {carrier
-            ? ` Showing ${carrier} flights only, switch to All carriers from the nav to see the full network queue.`
+            ? ` Showing ${carrier} flights only. Switch to All carriers from the nav for the full network queue.`
             : ""}
         </p>
       </div>
@@ -59,8 +59,8 @@ export default async function FlightsPage({
           icon={<ListChecks className="size-4 text-aero-400" />}
           hint={
             carrier
-              ? `Top scored ${carrier} sample`
-              : "Top 3k by risk (stratified sample)"
+              ? `Live ${carrier} airborne pool`
+              : "Live OpenSky CONUS pool"
           }
           accent="brand"
         />

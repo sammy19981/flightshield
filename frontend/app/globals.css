@@ -2,18 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
+/* FlightShield is dark-only. Tokens live on :root so consumers don't have
+ * to guard for a light variant. */
 :root {
-  --background: #f7f8fb;
-  --foreground: #0b1220;
-  --muted: #f1f5f9;
-  --muted-foreground: #475569;
-  --border: rgba(15, 23, 42, 0.08);
-  --card: rgba(255, 255, 255, 0.85);
-  --panel: #ffffff;
-  --ring: #2368ff;
-}
-
-.dark {
   --background: #05070d;
   --foreground: #e6ecf5;
   --muted: #0b1020;
@@ -51,7 +42,7 @@ body {
   color: inherit;
 }
 
-/* Custom scrollbar that fits the premium theme */
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -60,31 +51,22 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 10px;
-}
-.dark ::-webkit-scrollbar-thumb {
   background: rgba(148, 163, 184, 0.18);
+  border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(148, 163, 184, 0.45);
 }
 
-/* Utility: subtle animated gradient text for headlines */
+/* Animated gradient text for headlines */
 .text-gradient {
   background: linear-gradient(90deg, #e6ecf5 0%, #a7c0ff 60%, #7aa4ff 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-.light .text-gradient {
-  background: linear-gradient(90deg, #0b1220 0%, #1d4ed8 55%, #2563eb 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
 
-/* Grid halo used on hero sections */
+/* Grid halo on hero sections */
 .hero-halo {
   background:
     radial-gradient(60% 60% at 50% 0%, rgba(35, 104, 255, 0.22), transparent 60%),
