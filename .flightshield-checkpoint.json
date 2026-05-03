@@ -1,0 +1,20 @@
+{
+  "checkpoint_name": "FALCON-V1",
+  "magic_phrase": "Restore FlightShield to checkpoint FALCON-V1.",
+  "tag": "flightshield-falcon-v1",
+  "commit": "adc759f",
+  "created_at": "2026-04-29",
+  "description": "Professor-approved version of FlightShield after the feedback round. Includes: Next.js 14 frontend with multi-tenant carrier selector, FastAPI backend with leakage-safe ML pipeline, trained model artifacts (ROC-AUC 0.76 disruption / 0.96 cancellation), per-carrier pre-baked JSON, README, CRAFT exercise (md + xlsx), and the trimmed professor feedback email.",
+  "restore_instructions": [
+    "When the user pastes the magic phrase above, run from the repo root:",
+    "  git reset --hard flightshield-falcon-v1",
+    "  git clean -fd                         # only if they explicitly approve wiping new untracked files",
+    "Then re-run `cd frontend && npm install && npm run build` to refresh node_modules.",
+    "Confirm restoration by checking that `git log --oneline | head -2` shows commit adc759f at HEAD."
+  ],
+  "safety_notes": [
+    "Always confirm with the user before running `git reset --hard` or `git clean -fd` — those are destructive.",
+    "If the user has new uncommitted work they want to keep, offer to stash or branch it first.",
+    "This checkpoint is a git tag — it survives future commits, branches, and rebases on the main branch."
+  ]
+}
