@@ -16,7 +16,6 @@ import {
   Building2,
   PlaneTakeoff,
   ShieldCheck,
-  Waves,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { carrierName } from "@/lib/utils";
@@ -179,11 +178,6 @@ export function Hero({
                     </Link>
                   ))
                 )}
-              </div>
-              <div className="mt-4 flex items-center gap-2 border-t border-white/5 pt-3 text-[11px] text-slate-500">
-                <Waves className="size-3.5 text-aero-400" />
-                Live from the scored January-2025 BTS holdout. Click any row to
-                drill in.
               </div>
             </div>
           </div>

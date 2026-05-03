@@ -156,21 +156,21 @@ export default async function HomePage({
             <CardContent>
               <ul className="space-y-3 text-sm text-slate-300">
                 <li className="flex items-start gap-3">
-                  <BadgeCheck className="mt-0.5 size-4 text-emerald-400" />
+                  <BadgeCheck className="mt-0.5 size-4 shrink-0 text-emerald-400" aria-hidden />
                   <span>
                     <strong className="text-slate-100">Recall at the High band</strong>,
                     how many real disruptions we surface before departure.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <BadgeCheck className="mt-0.5 size-4 text-emerald-400" />
+                  <BadgeCheck className="mt-0.5 size-4 shrink-0 text-emerald-400" aria-hidden />
                   <span>
                     <strong className="text-slate-100">Minutes to first mitigation</strong>,
                     time between alert and controller acknowledgement.
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <BadgeCheck className="mt-0.5 size-4 text-emerald-400" />
+                  <BadgeCheck className="mt-0.5 size-4 shrink-0 text-emerald-400" aria-hidden />
                   <span>
                     <strong className="text-slate-100">Proactive passenger comms rate</strong>,
                     percentage of flagged flights where passengers are notified before the
