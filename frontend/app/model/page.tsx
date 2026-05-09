@@ -13,6 +13,7 @@ import { KpiCard } from "@/components/ui/kpi";
 import { PageContainer } from "@/components/ui/section";
 import { ConfusionMatrix } from "@/components/charts/confusion-matrix";
 import { FeatureImportance } from "@/components/charts/feature-importance";
+import { FinancialImpact } from "@/components/charts/financial-impact";
 import { TenantBanner } from "@/components/layout/tenant-banner";
 
 export default async function ModelPage({
@@ -174,6 +175,11 @@ export default async function ModelPage({
             </p>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Estimated business impact: confusion matrix translated into $ at carrier scale */}
+      <div className="mt-10">
+        <FinancialImpact matrix={cm} />
       </div>
 
       <Card className="mt-10">
